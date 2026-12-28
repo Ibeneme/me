@@ -91,7 +91,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               <li>
                 <a
-                  href="#"
+                  href="https://github.com/Ibeneme"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-zinc-400 hover:text-white transition-all duration-200 hover:translate-x-1 inline-block"
@@ -101,7 +101,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="#"
+                  href="https://twitter.com/ibeneme"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-zinc-400 hover:text-white transition-all duration-200 hover:translate-x-1 inline-block"
