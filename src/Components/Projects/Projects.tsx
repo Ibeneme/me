@@ -1,19 +1,28 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import pickarsImg from "../../assets/projects/new/new_pickars.png";
-import kindredImg from "../../assets/projects/new/kindred.webp";
-import yareImg from "../../assets/projects/new/yare.png";
-import colsphere from "../../assets/projects/new/colsphere.webp";
-import care from "../../assets/projects/new/care.png";
-import skypayImg from "../../assets/projects/new/skypay.png";
+import pickarsImg from "../../assets/projects/new/pickars-hero.webp";
+import kokohorImg from "../../assets/projects/new/kokohor-hero.webp";
+import yareImg from "../../assets/projects/new/yare-hero.webp";
+import colsphere from "../../assets/projects/new/colsphere-hero.webp";
+import care from "../../assets/projects/new/care-hero.webp";
+import busstoImg from "../../assets/projects/new/bussto-hero.webp";
+import skypayImg from "../../assets/projects/new/skypay-hero.webp";
 
 const recentProjects = [
- 
+  {
+    title: "Bussto",
+    company: "Bussto",
+    description:
+      "Agentic customer support platform with live chat, email, voice and WhatsApp in one inbox.",
+    link: "https://bussto.com/",
+    tag: "CRM",
+    image: busstoImg,
+  },
   {
     title: "Pickars",
     company: "Pickars Courier Limited",
     description: "Logistics ecosystem streamlining last-mile delivery.",
-    link: "#",
+    link: "https://www.pickars.com/",
     tag: "Logistics",
     image: pickarsImg,
   },
@@ -29,10 +38,11 @@ const recentProjects = [
   {
     title: "Kokohor",
     company: "Boring Thinkers Ltd",
-    description: "Cooperative management for financial transparency.",
-    link: "#",
-    tag: "Management",
-    image: kindredImg,
+    description:
+      "A private space to chat, keep family history safe, and protect what matters in a Safety Vault.",
+    link: "https://www.kokohorcircle.com/",
+    tag: "Community",
+    image: kokohorImg,
   },
   {
     title: "Yare",
@@ -54,9 +64,10 @@ const recentProjects = [
   {
     title: "Colsphere",
     company: "Colsphere",
-    description: "Collaborative ecosystem for team interaction.",
-    link: "#",
-    tag: "SaaS",
+    description:
+      "Music platform connecting fans, artists, and record labels.",
+    link: "https://colsphere.com/",
+    tag: "Music",
     image: colsphere,
   },
  

@@ -22,6 +22,7 @@ const content = {
     "React / Next.js",
     "TypeScript",
     "Node.js",
+    "Rust",
     "Tailwind CSS",
   ] as const,
   softSkillsTitle: "Core Strengths",
@@ -36,7 +37,7 @@ const content = {
     "Cross-Functional Collaboration",
   ] as const,
   importLine: {
-    items: ["React Native", "TypeScript", "Node.js"],
+    items: ["React Native", "TypeScript", "Node.js", "Rust"],
     from: "@ikenna/core",
   },
   marquee: [

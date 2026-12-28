@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
             className="mb-6 flex uppercase font-bold items-center gap-2 text-[17px] tracking-wide text-[#FFD000]"
             style={{}}
           >
-            Mobile &amp; Frontend Engineer
+            Mobile &amp; Frontend Engineer, Rust Developer
           </p>
 
           <h1 className="mb-6 overflow-hidden text-[clamp(2.6rem,6vw,4.2rem)] font-semibold leading-[1.02] tracking-tight">
@@ -147,6 +147,8 @@ const Hero: React.FC = () => {
               <span>react native</span>
               <span>✦</span>
               <span>frontend major</span>
+              <span>✦</span>
+              <span>rust developer</span>
               <span>✦</span>
               <span>buttery 60fps</span>
               <span>✦</span>

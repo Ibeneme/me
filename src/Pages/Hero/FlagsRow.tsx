@@ -1,14 +1,20 @@
 import React, { memo } from "react";
-import ReactCountryFlag from "react-country-flag";
+import ng from "../../assets/flags/ng.svg";
+import ca from "../../assets/flags/ca.svg";
+import us from "../../assets/flags/us.svg";
+import gh from "../../assets/flags/gh.svg";
+import ke from "../../assets/flags/ke.svg";
+import nl from "../../assets/flags/nl.svg";
+import gb from "../../assets/flags/gb.svg";
 
 const flags = [
-  { code: "NG", name: "Nigeria" },
-  { code: "CA", name: "Canada" },
-  { code: "US", name: "United States" },
-  { code: "GH", name: "Ghana" },
-  { code: "KE", name: "Kenya" },
-  { code: "NL", name: "Netherlands" },
-  { code: "GB", name: "United Kingdom" },
+  { code: "NG", name: "Nigeria", src: ng },
+  { code: "CA", name: "Canada", src: ca },
+  { code: "US", name: "United States", src: us },
+  { code: "GH", name: "Ghana", src: gh },
+  { code: "KE", name: "Kenya", src: ke },
+  { code: "NL", name: "Netherlands", src: nl },
+  { code: "GB", name: "United Kingdom", src: gb },
 ];
 
 // Memoize the MarqueeRow to prevent unnecessary re-renders
@@ -33,19 +39,14 @@ const MarqueeRow = memo(
           }`}
           style={{ animationDuration: `${speed}s`, willChange: "transform" }}
         >
-          {doubled.map(({ code, name }, i) => (
+          {doubled.map(({ code, name, src }, i) => (
             <div
               key={`${code}-${i}`}
               className="flex items-center gap-3 opacity-100 hover:opacity-100 transition-opacity duration-500 shrink-0"
             >
               {/* Added a stable container for the flag to prevent layout jump */}
               <div className="w-[40px] h-[30px] rounded-[2px] overflow-hidden bg-zinc-900 flex items-center justify-center">
-                <ReactCountryFlag
-                  countryCode={code}
-                  svg
-                  style={{ width: "40px", height: "30px" }}
-                  title={name}
-                />
+                <img src={src} alt="" width={40} height={30} />
               </div>
               <span className="text-[14px] font-medium uppercase tracking-[0.2em] text-zinc-400">
                 {name}
