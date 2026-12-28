@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 
 /* Root Variables - Dark Theme */
@@ -13,6 +12,16 @@
   --muted-text: #a1a1aa;       /* Muted gray for secondary text */
   --primary-color: #ffd000;    /* Your signature yellow */
   --accent-color: #ffffff;
+}
+
+/* In the base layer so Tailwind utilities can override these */
+@layer base {
+*, ::before, ::after {
+  border-color: #e5e7eb;
+}
+
+button {
+  cursor: pointer;
 }
 
 /* Global Styles */
@@ -37,7 +46,7 @@ body {
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 /* Typography settings for dark mode */
@@ -48,6 +57,7 @@ h1, h2, h3, h4, h5, h6 {
 
 p {
   color: var(--muted-text);
+}
 }
 
 /* Optional: Highlight color for text selection */

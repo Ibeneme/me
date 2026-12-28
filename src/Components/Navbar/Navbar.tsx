@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { X, Menu, Terminal, ArrowRight } from "lucide-react";
-import logo from "../../assets/images/logo.png";
+import logo from "../../assets/images/logo.webp";
 
 const navItems = [
   { name: "Home", path: "/" },
@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
         .ide-font { font-family: 'JetBrains Mono', ui-monospace, monospace; }
         @keyframes pulseDot {
           0%, 100% { opacity: 1; }

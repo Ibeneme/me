@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
 import { Code2, Terminal, GitCommit } from "lucide-react";
-import me from "../../assets/images/image.png";
+import me from "../../assets/images/portrait.webp";
 
 /* ─────────────────────────────────────────────
    Content & config (single source of truth)

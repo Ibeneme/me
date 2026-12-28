@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import meVideo from "../../assets/videos/me.mp4";
+import mePoster from "../../assets/videos/me-poster.webp";
 
 const Hero: React.FC = () => {
   return (
@@ -108,6 +109,7 @@ const Hero: React.FC = () => {
             <div className="relative h-full w-full overflow-hidden rounded-[clamp(28px,7vw,52px)] border border-[#FFD000]/40 bg-[#0F0A1A] shadow-[0_0_0_1px_rgba(255,208,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.55)]">
               <video
                 src={meVideo}
+                poster={mePoster}
                 autoPlay
                 loop
                 muted
