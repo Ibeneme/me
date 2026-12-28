@@ -4,7 +4,6 @@ import pickarsImg from "../../assets/projects/new/pickars-hero.webp";
 import kokohorImg from "../../assets/projects/new/kokohor-hero.webp";
 import yareImg from "../../assets/projects/new/yare-hero.webp";
 import colsphere from "../../assets/projects/new/colsphere-hero.webp";
-import care from "../../assets/projects/new/care-hero.webp";
 import busstoImg from "../../assets/projects/new/bussto-hero.webp";
 import skypayImg from "../../assets/projects/new/skypay-hero.webp";
 
@@ -51,15 +50,6 @@ const recentProjects = [
     link: "#",
     tag: "Edutech",
     image: yareImg,
-  },
-  {
-    title: "One Community Home Health",
-    company: "JACOP Healthcare Services, Inc.",
-    description:
-      "Modern digital interface and brand bento grids for a Texas-based care provider.",
-    link: "https://one-community-one.vercel.app/",
-    tag: "Healthcare",
-    image: care,
   },
   {
     title: "Colsphere",
