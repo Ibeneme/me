@@ -1,0 +1,47 @@
+.tilt {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .tilt,
+a:focus-visible .tilt,
+button:hover .tilt {
+  transform: rotate(0deg) scale(1.02);
+}
+.flower-spin {
+  transform-origin: 50px 50px;
+  animation: flower-spin 12s linear infinite;
+}
+@keyframes flower-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transition: none;
+  }
+  .flower-spin {
+    animation: none;
+  }
+}
+
+.shape-pill {
+  border-radius: 3rem;
+}
+.shape-round {
+  border-radius: 1.25rem;
+}
+.shape-ribbon {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%);
+}
+.shape-ticket {
+  mask:
+    radial-gradient(circle 18px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 18px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.shape-scallop {
+  mask:
+    radial-gradient(circle closest-side, #000 97%, #0000) top left / 20px 20px round no-repeat,
+    radial-gradient(circle closest-side, #000 97%, #0000) bottom left / 20px 20px round no-repeat,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 20px) no-repeat;
+}

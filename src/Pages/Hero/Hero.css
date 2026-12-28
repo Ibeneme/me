@@ -1,0 +1,22 @@
+/* Postage-stamp edge on all four sides. */
+.hero-stamp {
+  mask:
+    radial-gradient(circle closest-side, #000 97%, #0000) 0 0 / 24px 24px round,
+    linear-gradient(#000 0 0) center / calc(100% - 24px) calc(100% - 24px)
+      no-repeat;
+}
+
+.hero-badge-text {
+  transform-origin: 100px 100px;
+  animation: hero-spin 12s linear infinite;
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge-text {
+    animation: none;
+  }
+}

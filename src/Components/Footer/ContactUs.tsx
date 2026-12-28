@@ -1,10 +1,40 @@
 import React from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { Banner, Flower } from "../Stickers/Stickers";
+import "./ContactUs.css";
+
+// One loop every 320 units along a 15% slope, so sliding by one loop is seamless.
+const coil = Array.from({ length: 300 }, (_, i) => {
+  const angle = -4 * Math.PI + i * 0.2;
+  const x = (angle * 320) / (2 * Math.PI) - 95 * Math.sin(angle);
+  const y = 150 + 0.15 * x - 95 * Math.cos(angle);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+}).join(" ");
 
 const ContactUs: React.FC = () => {
   return (
-    <section className="bg-[#FFD000] py-20 md:py-32 px-5 md:px-10">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative overflow-x-clip pt-[calc(11vw+4rem)] pb-20 md:pb-32 px-5 md:px-10">
+      <div
+        aria-hidden="true"
+        className="slant-edge pointer-events-none absolute inset-0 overflow-hidden bg-[#FFD000]"
+      >
+        <Flower className="absolute -right-40 -top-40 w-[34rem] text-[#FFB800]" />
+      </div>
+      <svg
+        viewBox="0 0 1600 520"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-[-25vw] w-[200%] max-w-none md:top-[-12.5vw] md:w-full"
+      >
+        <polyline
+          points={coil}
+          className="coil"
+          stroke="#FF4FA3"
+          strokeWidth="44"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <div className="relative max-w-6xl mx-auto">
         {/* Status */}
         <div className="flex items-center gap-2.5 mb-8 md:mb-12">
           <span className="relative flex h-2 w-2">
@@ -30,57 +60,34 @@ const ContactUs: React.FC = () => {
         </div>
 
         {/* Contact methods */}
-        <div className="border-t border-black/15">
-          {/* Email */}
+        <div className="space-y-5">
           <a
             href="mailto:ikennaibenemee@gmail.com"
-            className="group flex items-center justify-between gap-6 py-8 md:py-10 border-b border-black/15 transition-colors hover:bg-black/[0.03] -mx-5 md:-mx-10 px-5 md:px-10"
+            className="block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-black"
           >
-            <div className="flex items-start md:items-baseline gap-5 md:gap-8 min-w-0">
-              <span className="text-black/35 text-sm font-mono pt-1.5 md:pt-0 shrink-0">
-                01
+            <Banner color="pink" deg={-1.5}>
+              <span className="flex items-center gap-3 text-4xl font-bold tracking-tight md:order-2 md:text-6xl">
+                Email
+                <ArrowUpRight aria-hidden="true" className="size-[0.7em]" />
               </span>
-              <div className="min-w-0">
-                <span className="block text-black font-black uppercase text-2xl md:text-4xl tracking-tight">
-                  Email
-                </span>
-                <span className="block mt-1 text-black/55 text-base font-light truncate">
-                  ikennaibenemee@gmail.com
-                </span>
-              </div>
-            </div>
-            <ArrowUpRight
-              size={26}
-              strokeWidth={2}
-              className="text-black shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
+              <span className="break-all text-lg">
+                ikennaibenemee@gmail.com
+              </span>
+            </Banner>
           </a>
-
-          {/* WhatsApp */}
           <a
             href="https://wa.me/2348120710198"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-6 py-8 md:py-10 border-b border-black/15 transition-colors hover:bg-black/[0.03] -mx-5 md:-mx-10 px-5 md:px-10"
+            className="block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-black"
           >
-            <div className="flex items-start md:items-baseline gap-5 md:gap-8 min-w-0">
-              <span className="text-black/35 text-sm font-mono pt-1.5 md:pt-0 shrink-0">
-                02
+            <Banner color="purple" deg={1.5}>
+              <span className="flex items-center gap-3 text-4xl font-bold tracking-tight md:order-2 md:text-6xl">
+                WhatsApp
+                <MessageCircle aria-hidden="true" className="size-[0.7em]" />
               </span>
-              <div className="min-w-0">
-                <span className="block text-black font-black uppercase text-2xl md:text-4xl tracking-tight">
-                  WhatsApp
-                </span>
-                <span className="block mt-1 text-black/55 text-base font-light">
-                  +234 812 071 0198
-                </span>
-              </div>
-            </div>
-            <MessageCircle
-              size={24}
-              strokeWidth={2}
-              className="text-black shrink-0 transition-transform duration-300 group-hover:scale-110"
-            />
+              <span className="text-lg">+234 812 071 0198</span>
+            </Banner>
           </a>
         </div>
       </div>

@@ -1,0 +1,19 @@
+.slant-edge {
+  clip-path: polygon(0 0, 100% 15vw, 100% 100%, 0 100%);
+}
+
+.coil {
+  animation: coil 3s linear infinite;
+}
+/* Exactly one loop along the slope. */
+@keyframes coil {
+  to {
+    transform: translate(320px, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coil {
+    animation: none;
+  }
+}

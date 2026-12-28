@@ -1,30 +1,30 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Code2, Terminal, GitCommit } from "lucide-react";
+import type { IconType } from "react-icons";
+import {
+  SiNextdotjs,
+  SiNodedotjs,
+  SiReact,
+  SiRust,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 import me from "../../assets/images/portrait.webp";
+import { Flower, Sticker } from "../Stickers/Stickers";
+import { Color, colors, tilt } from "../Stickers/stickerStyles";
 
 /* ─────────────────────────────────────────────
    Content & config (single source of truth)
 ───────────────────────────────────────────── */
 
 const content = {
-  headline: "I build high-performance mobile apps and reactive web frontends.",
-  intro: [
+  intro:
     "I've shipped fintech apps that move real money, logistics platforms tracking deliveries in real time, and the AI features layered on top of them. My focus stays the same across all of it: buttery 60fps mobile interfaces, pixel-perfect web frontends, and resilient architectures that never let the user down.",
-  ],
   approach: {
     title: "How I build",
     body: "I prioritize gesture fluidity, instant touch feedback, and clean component architecture so apps and web interfaces never stutter. Whether it's complex mobile navigation stacks or reactive state management, everything is engineered for speed and responsiveness.",
   },
   stackTitle: "What I build with",
-  stack: [
-    "React Native",
-    "React / Next.js",
-    "TypeScript",
-    "Node.js",
-    "Rust",
-    "Tailwind CSS",
-  ] as const,
   softSkillsTitle: "Core Strengths",
   softSkills: [
     "Cross-Platform Mobile & Web UI Engineering",
@@ -36,38 +36,21 @@ const content = {
     "Rapid Prototyping & Iteration",
     "Cross-Functional Collaboration",
   ] as const,
-  importLine: {
-    items: ["React Native", "TypeScript", "Node.js", "Rust"],
-    from: "@ikenna/core",
-  },
-  marquee: [
-    "open to work",
-    "react native",
-    "frontend major",
-    "buttery 60fps",
-    "port harcourt → anywhere",
-  ] as const,
   timeline: [
     {
-      hash: "9f2a1c4",
       role: "Lead Mobile & Frontend Architect",
       period: "2024 — now",
       copy: "Architecting high-performance mobile apps and web frontends for finance, logistics, and AI products — optimizing bridge communication, custom gesture handling, and responsive layouts. Owning the product lifecycle from design system down to production release.",
-      active: true,
     },
     {
-      hash: "3c8e9a2",
       role: "Full-Stack & Mobile Engineer",
       period: "2021 — 2024",
       copy: "Built scalable mobile products and responsive web interfaces for growing teams, mastering React Native animation worklets, state machines, and component optimization. This is where I honed my focus on frontend polish and user experience.",
-      active: false,
     },
     {
-      hash: "5b7e001",
       role: "Systems & Software Engineer",
       period: "2019",
       copy: "Started out focused on performance and backend fundamentals — the foundation everything since has built on.",
-      active: false,
     },
   ],
 } as const;
@@ -87,196 +70,218 @@ const rise: Variants = {
 
 const viewport = { once: true, margin: "-60px" } as const;
 
-/* ─────────────────────────────────────────────
-   Component
-───────────────────────────────────────────── */
+const stack: { name: string; icon: IconType; color: Color; span: string }[] = [
+  {
+    name: "React Native",
+    icon: SiReact,
+    color: "purple",
+    span: "col-span-2 md:col-span-4",
+  },
+  {
+    name: "TypeScript",
+    icon: SiTypescript,
+    color: "white",
+    span: "md:col-span-2",
+  },
+  { name: "Rust", icon: SiRust, color: "pink", span: "md:col-span-2" },
+  {
+    name: "React / Next.js",
+    icon: SiNextdotjs,
+    color: "yellow",
+    span: "col-span-2 md:col-span-4",
+  },
+  {
+    name: "Node.js",
+    icon: SiNodedotjs,
+    color: "green",
+    span: "md:col-span-3",
+  },
+  {
+    name: "Tailwind CSS",
+    icon: SiTailwindcss,
+    color: "blue",
+    span: "md:col-span-3",
+  },
+];
+
+const timelineStyles: { color: Color; deg: number }[] = [
+  { color: "purple", deg: 1.5 },
+  { color: "pink", deg: -1.5 },
+  { color: "yellow", deg: 1.5 },
+];
 
 const About: React.FC = () => {
   return (
-    <section className="relative pt-4 bg-[#0A0314] pb-24 md:pb-32 selection:bg-[#FFD000] selection:text-black">
-      {/* Ambient glow */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[280px] w-[560px] -translate-x-1/2 rounded-full bg-[#FFD000]/[0.04] blur-[140px]"
-        aria-hidden
-      />
-
-      <div className="relative z-10 px-6 sm:px-8">
-        {/* Intro — widest section, sets the outer measure */}
+    <section className="overflow-hidden bg-[#0A0314] px-6 pb-24 pt-12 selection:bg-[#FFD000] selection:text-black sm:px-8 md:pb-32">
+      <div className="mx-auto max-w-6xl space-y-24 md:space-y-32">
+        {/* Intro */}
         <motion.div
           variants={rise}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="mx-auto mb-20 grid max-w-4xl items-center gap-10 md:grid-cols-[220px_1fr] md:gap-14"
+          viewport={viewport}
+          className="grid items-center gap-14 md:grid-cols-[300px_1fr] md:gap-20"
         >
-          <div className="group relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] sm:w-56 md:w-full">
+          <div className="relative mx-auto w-60 md:w-full">
+            <div
+              style={tilt(6)}
+              className="tilt absolute inset-0 rounded-3xl bg-[#5A14FF]"
+            />
             <img
               src={me}
               alt="Ikenna Ibeneme"
-              className="h-full w-full object-cover grayscale transition-all duration-500 ease-out group-hover:grayscale-0"
+              style={tilt(-3)}
+              className="tilt relative aspect-[4/5] w-full rounded-3xl object-cover grayscale"
             />
+            <Flower className="absolute -right-8 -top-8 w-20 text-[#FFD000]" />
+            <Sticker
+              color="green"
+              shape="pill"
+              deg={-6}
+              className="absolute -bottom-5 -left-4 px-5 py-2.5 font-semibold"
+            >
+              5+ years
+            </Sticker>
           </div>
 
           <div>
-            <h1 className="mb-5 text-3xl font-black leading-[1.05] tracking-tight text-white md:text-5xl">
+            <h1 className="mb-6 text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl">
               I build smooth mobile apps and reactive web{" "}
-              <span style={{ color: "#ffd000" }}>frontends</span>.
+              <span className="text-[#FFD000]">frontends</span>.
             </h1>
-            <p className="mb-4 text-base text-zinc-300 md:text-lg">
-              I'm a full-stack developer with a{" "}
-              <span style={{ color: "#ffd000" }}>mobile & frontend major</span>{" "}
-              and <span style={{ color: "#ffd000" }}> 5+ years </span>crafting
-              high-performance products people actually enjoy using—focusing on
-              fluid navigation, responsive touch interactions, and pixel-perfect
-              design.
+            <p className="mb-4 max-w-2xl text-lg leading-relaxed text-zinc-200">
+              I'm a full-stack developer with a mobile & frontend major and 5+
+              years crafting high-performance products people actually enjoy
+              using, focusing on fluid navigation, responsive touch
+              interactions, and pixel-perfect design.
             </p>
-            {content.intro.map((paragraph, i) => (
-              <p
-                key={i}
-                className={`max-w-lg font-light leading-relaxed ${
-                  i === 1
-                    ? "mb-4 text-base text-zinc-300 md:text-lg"
-                    : "text-sm text-zinc-400 md:text-base"
-                }`}
-              >
-                {paragraph}
-              </p>
-            ))}
+            <p className="max-w-2xl leading-relaxed text-zinc-400">
+              {content.intro}
+            </p>
           </div>
         </motion.div>
-      </div>
 
-      <div className="relative z-10 px-6 sm:px-8">
-        {/* Approach + stack — matches intro measure */}
+        {/* Approach */}
         <motion.div
           variants={rise}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          className="mx-auto mb-6 max-w-4xl rounded-2xl border border-white/10 bg-[#0F0619] p-8 md:p-10"
         >
-          <div className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <h3 className="mb-3 text-base font-semibold text-white">
+          <div
+            style={tilt(-1.5)}
+            className={`tilt relative overflow-hidden p-8 md:p-14 ${colors.yellow}`}
+          >
+            <Flower className="pointer-events-none absolute -right-20 -top-16 w-96 text-[#FFA91A]" />
+            <div className="relative grid gap-6 md:grid-cols-[1fr_1.5fr] md:gap-12">
+              <h2 className="text-4xl font-bold leading-none tracking-tight text-black md:text-6xl">
                 {content.approach.title}
-              </h3>
-              <p className="text-sm font-light leading-relaxed text-zinc-400">
+              </h2>
+              <p className="text-lg leading-relaxed text-black">
                 {content.approach.body}
               </p>
             </div>
-
-            <div className="space-y-6">
-              <div>
-                <h3 className="mb-3 text-base font-semibold text-white">
-                  {content.stackTitle}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {content.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-[#FFD000]/15 bg-[#FFD000]/[0.08] px-3 py-1.5 text-xs text-[#FFD000]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h3 className="mb-3 text-base font-semibold text-white">
-                  {content.softSkillsTitle}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {content.softSkills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-xs text-purple-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </motion.div>
 
-        {/* Fake import — same measure as approach card */}
+        {/* Stack */}
         <motion.div
           variants={rise}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          className="mx-auto mb-16 flex max-w-4xl items-center gap-2 px-1 text-xs text-zinc-500"
         >
-          <Code2 className="h-3.5 w-3.5" />
-          <span className="overflow-x-auto whitespace-pre">
-            <span className="text-[#9876AA]">import</span>
-            {" { "}
-            {content.importLine.items.map((item, i) => (
-              <React.Fragment key={item}>
-                {i > 0 && <span className="text-zinc-600">, </span>}
-                <span className="text-[#FFD000]">{item}</span>
-              </React.Fragment>
-            ))}
-            {" } "}
-            <span className="text-[#9876AA]">from</span>{" "}
-            <span className="text-[#6A8759]">"{content.importLine.from}"</span>
-          </span>
-        </motion.div>
-
-        {/* Timeline — narrower measure, better for reading long copy */}
-        <motion.div
-          variants={rise}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-          className="mx-auto max-w-3xl"
-        >
-          <div className="mb-8 flex items-center gap-2 text-xs text-zinc-500">
-            <Terminal className="h-3.5 w-3.5" />
-            git log --oneline career
-          </div>
-
-          <ol className="relative space-y-10 border-l border-white/10 pl-8">
-            {content.timeline.map((item) => (
-              <li key={item.hash} className="relative">
-                <span
-                  className={`absolute -left-[calc(2rem+7px)] top-1.5 h-3 w-3 rounded-full ring-4 ring-[#07020D] ${
-                    item.active ? "bg-[#FFD000]" : "bg-purple-500/60"
-                  }`}
+          <h2 className="mb-10 text-4xl font-bold tracking-tight text-white md:text-6xl">
+            {content.stackTitle}
+          </h2>
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
+            {stack.map(({ name, icon: Icon, color, span }) => (
+              <li
+                key={name}
+                className={`relative flex h-44 items-end overflow-hidden rounded-3xl p-5 md:h-60 md:p-8 ${colors[color]} ${span}`}
+              >
+                <Icon
+                  aria-hidden="true"
+                  className="absolute -right-6 -top-6 size-32 rotate-12 opacity-90 md:-right-8 md:-top-8 md:size-52"
                 />
-                <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                  <GitCommit className="h-3.5 w-3.5" />
-                  {item.hash}
-                  <span className="text-zinc-600">·</span>
-                  {item.period}
-                </div>
-                <h4 className="mb-1.5 text-lg font-semibold tracking-tight text-white">
-                  {item.role}
-                </h4>
-                <p className="max-w-xl text-sm font-light leading-relaxed text-zinc-400">
-                  {item.copy}
-                </p>
+                <span className="relative text-xl font-bold leading-none tracking-tight md:text-4xl">
+                  {name}
+                </span>
               </li>
             ))}
+          </ul>
+        </motion.div>
+
+        {/* Strengths */}
+        <motion.div
+          variants={rise}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
+          <h2 className="mb-8 text-3xl font-bold tracking-tight text-white md:text-4xl">
+            {content.softSkillsTitle}
+          </h2>
+          <ul className="grid gap-x-12 gap-y-4 md:grid-cols-2">
+            {content.softSkills.map((skill, i) => (
+              <li
+                key={skill}
+                className="flex items-center gap-3 text-lg text-zinc-200"
+              >
+                <Flower
+                  className={`w-5 shrink-0 ${
+                    ["text-[#FFD000]", "text-[#FF4FA3]", "text-[#00C853]"][
+                      i % 3
+                    ]
+                  }`}
+                />
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        {/* Career */}
+        <motion.div
+          variants={rise}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
+          <h2 className="mb-12 text-3xl font-bold tracking-tight text-white md:text-4xl">
+            My career so far
+          </h2>
+          <ol className="mx-auto max-w-4xl space-y-6">
+            {content.timeline.map((item, i) => {
+              const { color, deg } = timelineStyles[i % timelineStyles.length];
+              return (
+                <li key={item.role} className="relative">
+                  <div
+                    style={tilt(-deg)}
+                    className="tilt absolute inset-0 rounded-3xl bg-white/15"
+                  />
+                  <div
+                    style={tilt(deg)}
+                    className={`tilt relative rounded-3xl p-7 md:p-10 ${colors[color]}`}
+                  >
+                    <div className="mb-3 flex flex-col-reverse gap-2 md:flex-row md:items-baseline md:justify-between">
+                      <h3 className="text-2xl font-bold tracking-tight text-current md:text-3xl">
+                        {item.role}
+                      </h3>
+                      <span className="shrink-0 font-semibold">
+                        {item.period}
+                      </span>
+                    </div>
+                    <p className="max-w-2xl leading-relaxed text-current">
+                      {item.copy}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </motion.div>
       </div>
-
-      <style>{`
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to   { transform: translateX(-33.333%); }
-        }
-        .animate-marquee {
-          animation: marquee 18s linear infinite;
-          will-change: transform;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-marquee { animation: none; }
-        }
-      `}</style>
     </section>
   );
 };

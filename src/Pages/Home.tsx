@@ -1,6 +1,7 @@
 import Hero from "./Hero/Hero";
 import FlagsRow from "./Hero/FlagsRow";
 import Projects from "../Components/Projects/Projects";
+import OpenSourceSection from "../Components/Projects/OpenSourceSection";
 //import AccordionSection from "../Components/AccordionSection/AccordionSection";
 
 
@@ -10,6 +11,7 @@ const Home = () => {
       <Hero />
       <FlagsRow />
       <Projects />
+      <OpenSourceSection />
       {/* <AccordionSection /> */}
     </div>
   );

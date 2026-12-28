@@ -1,13 +1,22 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Lock } from "lucide-react";
 import pickarsImg from "../../assets/projects/new/pickars-hero.webp";
-import kokohorImg from "../../assets/projects/new/kokohor-hero.webp";
+import mediculesImg from "../../assets/projects/new/medicules-hero.webp";
 import yareImg from "../../assets/projects/new/yare-hero.webp";
-import colsphere from "../../assets/projects/new/colsphere-hero.webp";
+import { Flower } from "../Stickers/Stickers";
 import busstoImg from "../../assets/projects/new/bussto-hero.webp";
 import skypayImg from "../../assets/projects/new/skypay-hero.webp";
 
-const recentProjects = [
+// Leave out `link` and `image` for work under a non-disclosure agreement.
+const recentProjects: {
+  title: string;
+  company: string;
+  description: string;
+  tag: string;
+  link?: string;
+  image?: string;
+}[] = [
   {
     title: "Bussto",
     company: "Bussto",
@@ -35,13 +44,20 @@ const recentProjects = [
     image: skypayImg,
   },
   {
-    title: "Kokohor",
-    company: "Boring Thinkers Ltd",
+    title: "Medicules",
+    company: "Medicules",
     description:
-      "A private space to chat, keep family history safe, and protect what matters in a Safety Vault.",
-    link: "https://www.kokohorcircle.com/",
-    tag: "Community",
-    image: kokohorImg,
+      "Hospital management platform for clinical notes, billing, lab, pharmacy, and ward workflows.",
+    link: "https://www.medicules.com/",
+    tag: "Healthtech",
+    image: mediculesImg,
+  },
+  {
+    title: "Shell Nigeria",
+    company: "Shell Nigeria",
+    description:
+      "This work is covered by a non-disclosure agreement, so I can't share the details.",
+    tag: "Energy",
   },
   {
     title: "Yare",
@@ -51,16 +67,6 @@ const recentProjects = [
     tag: "Edutech",
     image: yareImg,
   },
-  {
-    title: "Colsphere",
-    company: "Colsphere",
-    description:
-      "Music platform connecting fans, artists, and record labels.",
-    link: "https://colsphere.com/",
-    tag: "Music",
-    image: colsphere,
-  },
- 
 ];
 
 const ProjectsPage: React.FC = () => {
@@ -97,8 +103,12 @@ const ProjectsPage: React.FC = () => {
             const isEven = index % 2 === 1;
 
             return (
-              <article
+              <motion.article
                 key={index}
+                initial={{ opacity: 0, y: 80 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className={`group flex flex-col ${
                   isEven ? "md:flex-row-reverse" : "md:flex-row"
                 } gap-10 md:gap-16 items-center`}
@@ -106,12 +116,26 @@ const ProjectsPage: React.FC = () => {
                 {/* Image */}
                 <div className="w-full md:w-[52%] relative">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900/80 border border-white/[0.06]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.04] opacity-90 group-hover:opacity-100"
-                      loading="lazy"
-                    />
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.04] opacity-90 group-hover:opacity-100"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="relative flex h-full flex-col items-center justify-center gap-4 overflow-hidden bg-[#FFD000] text-black">
+                        <Flower className="absolute -bottom-24 -right-20 w-80 text-[#FFB800]" />
+                        <Lock
+                          size={56}
+                          aria-hidden="true"
+                          className="relative"
+                        />
+                        <p className="relative text-3xl font-bold tracking-tight text-black md:text-4xl">
+                          Under NDA
+                        </p>
+                      </div>
+                    )}
                     {/* Soft overlay on hover */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
@@ -142,25 +166,27 @@ const ProjectsPage: React.FC = () => {
                     {project.description}
                   </p>
 
-                  <a
-                    href={project.link}
-                    target={
-                      project.link.startsWith("http") ? "_blank" : "_self"
-                    }
-                    rel={
-                      project.link.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="inline-flex items-center gap-2 self-start text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 group/link"
-                  >
-                    View project
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full border border-white/15 group-hover/link:bg-white group-hover/link:text-black group-hover/link:border-white transition-all duration-300">
-                      <ArrowUpRight size={14} />
-                    </span>
-                  </a>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target={
+                        project.link.startsWith("http") ? "_blank" : "_self"
+                      }
+                      rel={
+                        project.link.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-2 self-start text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 group/link"
+                    >
+                      View project
+                      <span className="flex items-center justify-center w-8 h-8 rounded-full border border-white/15 group-hover/link:bg-white group-hover/link:text-black group-hover/link:border-white transition-all duration-300">
+                        <ArrowUpRight size={14} />
+                      </span>
+                    </a>
+                  )}
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
