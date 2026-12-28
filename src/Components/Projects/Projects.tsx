@@ -63,7 +63,7 @@ const recentProjects: {
     title: "Yare",
     company: "Yare Learning Hub",
     description: "Democratizing access to high-impact learning.",
-    link: "#",
+    link: "https://github.com/Ibeneme/yare-heights-learning-hub",
     tag: "Edutech",
     image: yareImg,
   },
