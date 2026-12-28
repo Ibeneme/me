@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import pickarsImg from "../../assets/projects/new/pickars-hero.webp";
@@ -63,13 +63,24 @@ const recentProjects: {
     title: "Yare",
     company: "Yare Learning Hub",
     description: "Democratizing access to high-impact learning.",
-    link: "https://github.com/Ibeneme/yare-heights-learning-hub",
+    link: "https://yare-t04i.onrender.com/",
     tag: "Edutech",
     image: yareImg,
   },
 ];
 
+const YARE_SITE = "https://yareheightlearninghub.com/";
+
 const ProjectsPage: React.FC = () => {
+  // Yare's card opens the backup address unless the main site is really there.
+  // Loading one of its own icons tells it apart from a parked-domain ad page.
+  const [yareIsUp, setYareIsUp] = useState(false);
+  useEffect(() => {
+    const icon = new Image();
+    icon.onload = () => setYareIsUp(true);
+    icon.src = `${YARE_SITE}favicon-48x48.png`;
+  }, []);
+
   return (
     <section className="relative bg-[#07020F] py-28 md:py-36 px-6 overflow-hidden">
       {/* Subtle grid */}
@@ -101,6 +112,8 @@ const ProjectsPage: React.FC = () => {
         <div className="space-y-24 md:space-y-32">
           {recentProjects.map((project, index) => {
             const isEven = index % 2 === 1;
+            const link =
+              project.title === "Yare" && yareIsUp ? YARE_SITE : project.link;
 
             return (
               <motion.article
@@ -166,14 +179,12 @@ const ProjectsPage: React.FC = () => {
                     {project.description}
                   </p>
 
-                  {project.link && (
+                  {link && (
                     <a
-                      href={project.link}
-                      target={
-                        project.link.startsWith("http") ? "_blank" : "_self"
-                      }
+                      href={link}
+                      target={link.startsWith("http") ? "_blank" : "_self"}
                       rel={
-                        project.link.startsWith("http")
+                        link.startsWith("http")
                           ? "noopener noreferrer"
                           : undefined
                       }
