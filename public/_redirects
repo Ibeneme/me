@@ -1,2 +1,6 @@
-# Serve index.html on all routes (SPA)
+# Required for React/Vite to serve index.html on all routes
 /*    /index.html   200
+
+# Redirect root domain to www (important)
+http://boringthinkers.com/*    https://www.boringthinkers.com/:splat    301
+https://boringthinkers.com/*   https://www.boringthinkers.com/:splat    301

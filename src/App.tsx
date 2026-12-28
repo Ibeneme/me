@@ -1,41 +1,44 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useState, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
-import Navbar from "./components/layout/Navbar";
-import Footer from "./components/layout/Footer";
-import Cursor from "./components/layout/Cursor";
-import PageTransition from "./components/layout/PageTransition";
-import Contact from "./sections/Contact";
-import { ScrollTrigger } from "./lib/gsap";
+import ScrollToTop from "./ScrollToTop";
+import Navbar from "./Components/Navbar/Navbar";
+import Footer from "./Components/Footer/Footer";
+import ContactUs from "./Components/Footer/ContactUs";
+import LoadingScreen from "./LoadingScreen";
+import "./assets/fonts/fonts.css";
 
-const HomePage = lazy(() => import("./pages/HomePage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
-const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const Home = lazy(() => import("./Pages/Home"));
+const OurProjectsPage = lazy(() => import("./Pages/OurProjectsPage"));
+const NotFound = lazy(() => import("./Pages/NotFound"));
+const AboutPage = lazy(() => import("./Pages/AboutPage"));
 
 function App() {
-  // Re-measure scroll animations once fonts and images have settled
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
+
   useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    document.fonts?.ready.then(refresh);
-    return () => window.removeEventListener("load", refresh);
+    // Ensures the loader stays active for exactly 10 seconds on initial application mount
+    const timer = setTimeout(() => {
+      setIsFirstLoad(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <>
-      <PageTransition />
-      <Cursor />
-      <div className="grain" aria-hidden />
+      <ScrollToTop />
+      {/* Show custom LoadingScreen during the initial 10-second window */}
+      {isFirstLoad && <LoadingScreen minDisplayTime={3000} />}
       <Navbar />
-      <Suspense fallback={<div className="min-h-screen bg-ink" />}>
+      <Suspense fallback={null}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/projects" element={<OurProjectsPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      <Contact />
+      <ContactUs />
       <Footer />
     </>
   );
