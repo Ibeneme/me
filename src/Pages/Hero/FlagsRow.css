@@ -1,0 +1,55 @@
+/* Each flag swings sideways and up-down a quarter turn apart, which draws an
+   ellipse while the flag itself stays upright. */
+.orbit {
+  --rx: calc(50vw - 50px);
+  --ry: 275px;
+  --leg: 21s; /* half a lap */
+  height: calc(var(--ry) * 2 + 130px);
+}
+@media (min-width: 768px) {
+  .orbit {
+    --rx: min(50vw - 100px, 470px);
+    --ry: 270px;
+    height: calc(var(--ry) * 2 + 180px);
+  }
+}
+.orbit-line {
+  width: calc(var(--rx) * 2);
+  height: calc(var(--ry) * 2);
+}
+.orbit-x,
+.orbit-y {
+  animation: orbit-x var(--leg) cubic-bezier(0.37, 0, 0.63, 1) infinite
+    alternate;
+  animation-delay: calc(var(--leg) * var(--i) * -2 / 7);
+}
+.orbit-y {
+  animation-name: orbit-y;
+  animation-delay: calc(var(--leg) * (var(--i) * -2 / 7 - 0.5));
+}
+.orbit:hover :is(.orbit-x, .orbit-y) {
+  animation-play-state: paused;
+}
+@keyframes orbit-x {
+  from {
+    transform: translateX(calc(var(--rx) * -1));
+  }
+  to {
+    transform: translateX(var(--rx));
+  }
+}
+@keyframes orbit-y {
+  from {
+    transform: translateY(calc(var(--ry) * -1));
+  }
+  to {
+    transform: translateY(var(--ry));
+  }
+}
+/* Paused, not removed: the flags keep their places around the ring. */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-x,
+  .orbit-y {
+    animation-play-state: paused;
+  }
+}
