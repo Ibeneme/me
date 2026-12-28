@@ -2,13 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { Banner, Flower, Sticker } from "../Stickers/Stickers";
-import { Color, Shape, colors, tilt } from "../Stickers/stickerStyles";
+import { Banner, Flower } from "../Stickers/Stickers";
+import { Color, colors, tilt } from "../Stickers/stickerStyles";
 import portrait from "../../assets/images/portrait.webp";
 
 const github = "https://github.com/Ibeneme";
 
-const featured = [
+// The first four also show on the home and projects pages.
+const projects = [
   {
     name: "archilles",
     tag: "Rust + JS",
@@ -32,9 +33,6 @@ const featured = [
     description:
       "Voice calls and chat for React, React Native and Expo Go, with a Node.js server.",
   },
-];
-
-const tools = [
   {
     name: "paystack-verify",
     tag: "JavaScript",
@@ -66,15 +64,10 @@ const bannerStyles: { color: Color; deg: number }[] = [
   { color: "yellow", deg: 2 },
   { color: "green", deg: -1.5 },
   { color: "purple", deg: 2.5 },
-];
-
-const stickerStyles: { color: Color; shape: Shape; deg: number }[] = [
-  { color: "blue", shape: "pill", deg: -2 },
-  { color: "white", shape: "scallop", deg: 1.5 },
-  { color: "pink", shape: "rect", deg: -1 },
-  { color: "lime", shape: "ribbon", deg: 1.5 },
-  { color: "red", shape: "ticket", deg: -1.5 },
-  { color: "purple", shape: "round", deg: 2 },
+  { color: "lime", deg: -2 },
+  { color: "blue", deg: 1.5 },
+  { color: "white", deg: -2.5 },
+  { color: "red", deg: 2 },
 ];
 
 const focusRing =
@@ -171,7 +164,7 @@ const OpenSourceSection: React.FC<{ showAll?: boolean }> = ({ showAll }) => {
         <RibbonWave />
 
         <ul className="mb-16 space-y-5 md:mb-24 md:space-y-4">
-          {featured.map((project, i) => (
+          {(showAll ? projects : projects.slice(0, 4)).map((project, i) => (
             <motion.li
               key={project.name}
               initial={{ opacity: 0, x: i % 2 ? 160 : -160 }}
@@ -220,62 +213,19 @@ const OpenSourceSection: React.FC<{ showAll?: boolean }> = ({ showAll }) => {
         )}
 
         {showAll && (
-          <ul className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {tools.map((project, i) => (
-              <motion.li
-                key={project.name}
-                initial={{ opacity: 0, scale: 0.6, rotate: i % 2 ? 12 : -12 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 180,
-                  damping: 14,
-                  delay: (i % 3) * 0.08,
-                }}
-              >
-                <a
-                  href={`${github}/${project.name}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${focusRing} h-full`}
-                >
-                  <Sticker
-                    {...stickerStyles[i % stickerStyles.length]}
-                    className="h-full w-full px-10 py-9"
-                  >
-                    <h3 className="mb-2 text-2xl font-bold tracking-tight text-current">
-                      {project.name}
-                    </h3>
-                    <p className="mb-3 text-[15px] leading-snug text-current">
-                      {project.description}
-                    </p>
-                    <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm font-semibold text-current">
-                      <span>{project.tag}</span>
-                      <span className="underline underline-offset-4">
-                        Open on GitHub
-                      </span>
-                    </p>
-                  </Sticker>
-                </a>
-              </motion.li>
-            ))}
-            <li>
-              <a
-                href={`${github}?tab=repositories`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${focusRing} relative mx-auto grid size-52 place-items-center`}
-              >
-                <Flower className="absolute inset-0 text-[#FFD000]" />
-                <span className="relative text-center text-lg font-bold leading-tight text-black">
-                  See all on
-                  <br />
-                  GitHub
-                </span>
-              </a>
-            </li>
-          </ul>
+          <a
+            href={`${github}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${focusRing} relative mx-auto grid size-52 place-items-center`}
+          >
+            <Flower className="absolute inset-0 text-[#FFD000]" />
+            <span className="relative text-center text-lg font-bold leading-tight text-black">
+              See all on
+              <br />
+              GitHub
+            </span>
+          </a>
         )}
       </div>
     </section>
